@@ -1,0 +1,9 @@
+node_modules/
+dist/
+certs/*.pem
+.env
+test-results/
+
+.cache/
+.DS_Store
+.env.*
