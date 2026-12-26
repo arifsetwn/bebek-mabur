@@ -201,7 +201,11 @@ try {
       .textContent.includes('Sensor aktif'),
   );
   await emit();
+  const remoteStart = phone.locator('#remoteStart');
+  assert.equal(await remoteStart.isVisible(), false);
   await phone.locator('#recenter').click();
+  await remoteStart.waitFor();
+  await phone.screenshot({ path: 'test-results/ready.png' });
   await host.locator('#start').waitFor({ state: 'visible' });
   await host.waitForFunction(() => !document.querySelector('#start').disabled);
   await host.locator('#sound summary').click();
@@ -215,7 +219,10 @@ try {
     slider.value = '0';
     slider.dispatchEvent(new Event('input'));
   });
-  await host.locator('#start').click();
+  await remoteStart.tap();
+  await remoteStart.waitFor({ state: 'hidden' });
+  await phone.getByText(/lihat hitung mundur/).waitFor();
+  await host.evaluate(() => document.querySelector('#start').click());
   assert.equal(await host.locator('#cross').isVisible(), false);
   await phone.waitForFunction(() => !document.querySelector('#fire').disabled);
   await phone.evaluate(() => {
@@ -349,9 +356,13 @@ try {
   await host.locator('#end').click();
   await host.locator('#result').waitFor({ state: 'visible' });
   assert.equal(await host.locator('#finalShots').textContent(), '1');
+  await phone.getByRole('button', { name: 'Main lagi' }).waitFor();
   await host.locator('#back').click();
+  await phone.getByRole('button', { name: 'Mulai permainan' }).waitFor();
   await host.locator('#mouse').click();
   await host.locator('#cross.active').waitFor();
+  await phone.getByText(/Ronde dengan mouse/).waitFor();
+  assert.equal(await remoteStart.isVisible(), false);
   // Sample the actual WebGL sprite on a rendered frame, ignoring the CSS scenery.
   await host.waitForFunction(() => {
     const canvas = document.querySelector('#world canvas');

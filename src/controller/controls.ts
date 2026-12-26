@@ -9,6 +9,22 @@ export function bindControls(
   refresh: () => void,
   sendAim: () => void,
 ) {
+  const start = $<HTMLButtonElement>('remoteStart');
+  start.onclick = () => {
+    if (
+      start.disabled ||
+      !state.joined ||
+      !state.calibrated ||
+      !socket.connected
+    )
+      return;
+    start.disabled = true;
+    socket.emit('player:start');
+    // Recover if the host misses the request before sending its countdown.
+    window.setTimeout(() => {
+      if (start.disabled && !start.hidden) refresh();
+    }, 4000);
+  };
   const left = $<HTMLInputElement>('lefty');
   left.onchange = () => app.classList.toggle('lefty', left.checked);
   $('options').onclick = () => {

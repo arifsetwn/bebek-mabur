@@ -1,5 +1,5 @@
 export type Point = { x: number; y: number };
-export type Phase = 'lobby' | 'playing' | 'finished';
+export type Phase = 'lobby' | 'countdown' | 'mouse' | 'playing' | 'finished';
 export type Stats = { score: number; shots: number; hits: number; ammo: number; remaining: number; reloading: boolean; phase: Phase };
 export const ROUND_SECONDS = 120;
 export const CAPACITY = 6;

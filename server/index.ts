@@ -58,6 +58,12 @@ io.on('connection',socket=>{
     const r=get();if(role!=='controller'||r?.controller!==socket.id||typeof ready!=='boolean')return;
     r.ready=ready;io.to(r.host).emit('player:connection',{connected:true,ready});
   });
+  socket.on('player:start', () => {
+    const room = get();
+    if (role !== 'controller' || room?.controller !== socket.id || !room.ready) return;
+    if (room.latest?.phase === 'lobby' || room.latest?.phase === 'finished')
+      io.to(room.host).emit('player:start');
+  });
   socket.on('player:aim',(p:unknown)=>{
     const r=get();const now=Date.now();if(role!=='controller'||r?.controller!==socket.id||!r.ready||!isPoint(p)||now-r.lastAim<10)return;
     r.lastAim=now;io.to(r.host).volatile.emit('player:aim',p);

@@ -52,16 +52,27 @@ export async function host(socket: Socket) {
     if (socket.connected)
       socket.emit(
         'game:state',
-        mode === 'mouse' && stats.phase === 'playing' ? initialStats() : stats,
+        counting
+          ? { ...initialStats(), phase: 'countdown' }
+          : mode === 'mouse' && stats.phase === 'playing'
+            ? { ...initialStats(), phase: 'mouse' }
+            : stats,
       );
   }
   function draw() {
     drawHud(stats, roundWave, mode);
   }
   function start(selected: 'mouse' | 'phone') {
-    if (counting || (selected === 'phone' && !ready)) return;
+    if (
+      counting ||
+      stats.phase === 'playing' ||
+      (selected === 'phone' && !ready)
+    )
+      return;
     audio.unlock();
     counting = true;
+    sound.open = false;
+    sendState();
     app.classList.add('running');
     $('lobby').classList.add('hidden');
     $('result').classList.add('hidden');
@@ -237,7 +248,7 @@ export async function host(socket: Socket) {
     statusEl.classList.toggle('online', ready);
     $<HTMLButtonElement>('start').disabled = !ready;
     $('roomStatus').textContent = ready
-      ? 'HP siap. Mulai permainan.'
+      ? 'HP siap. Mulai dari HP atau layar ini.'
       : connected
         ? 'Aktifkan sensor lalu kalibrasi atau pilih touchpad.'
         : 'Scan QR dengan kamera HP.';
@@ -269,6 +280,7 @@ export async function host(socket: Socket) {
         toast('KALIBRASI ULANG HP');
     },
   );
+  socket.on('player:start', () => start('phone'));
   socket.on('player:aim', (p: Point) => {
     if (stats.phase === 'playing' && mode === 'phone' && ready) setAim(p);
   });

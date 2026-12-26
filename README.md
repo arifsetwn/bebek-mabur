@@ -75,7 +75,7 @@ Variabel lingkungan: PORT (default 8443), TLS_KEY (default certs/key.pem), TLS_C
 1. Buka game pada laptop dan hubungkan monitor/TV (fullscreen opsional).
 2. Scan QR lobby dengan kamera HP atau buka URL controller serta masukkan kode enam digit.
 3. Tekan **Aktifkan sensor**, izinkan akses jika diminta. Tekan **Kalibrasi bidikan** setelah ada keterangan sensor aktif. Pegang HP dalam posisi nyaman dengan sisi belakang menghadap TV dan arahkan ke tengah layar. Boleh portrait atau landscape; jika rotasi layar berubah, recenter lagi.
-4. Pastikan layar host menampilkan *HP siap*, kemudian tekan **Mulai dengan HP**.
+4. Pastikan layar host menampilkan *HP siap*, kemudian tekan **Mulai permainan** di HP atau **Mulai dengan HP** di layar utama. Jika suara belum aktif saat mulai dari HP, klik **Audio** di layar utama.
 5. Gerakkan HP mengikuti bebek; tekan TEMBAK. Tembakan memakai koordinat bidikan saat tombol ditekan. Isi amunisi dengan Isi ulang; opsional centang “Goyang untuk isi ulang” (akselerasi linear dengan threshold 17 m/s², cooldown 1,2 s), jika browser menyediakan data. Jangan mengayunkan HP kuat; tombol reload lebih andal.
 6. Atur sensitivitas jika jangkauan terlalu sempit atau lebar. Saat bidikan bergeser, tahan **Tahan untuk bidik ulang** selama 650 milidetik.
 7. Setelah waktu habis atau host mengakhiri ronde, tampil skor, jumlah tembakan, hit dan akurasi. Main lagi atau kembali ke lobby.

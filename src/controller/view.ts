@@ -11,6 +11,7 @@ export function renderController() {
  <div id="config">
  <h2 id="guide">Siapkan bidikan</h2>
  <p id="sensorStatus">Aktifkan sensor lalu arahkan HP ke tengah layar TV.</p>
+ <button class="primary" id="remoteStart" hidden disabled>Mulai permainan</button>
  <button class="primary" id="sensor">Aktifkan sensor</button>
  <button class="primary" id="recenter">Kalibrasi bidikan</button>
  <button id="touchMode" class="secondary wide">Gunakan touchpad</button>
@@ -45,6 +46,12 @@ export function refreshController({
   $('pairCode').hidden = joined;
   $('config').hidden = !joined;
   $('resume').hidden = !editing || !calibrated || stats.phase !== 'playing';
+  const start = $<HTMLButtonElement>('remoteStart');
+  start.hidden =
+    !joined || !calibrated || !['lobby', 'finished'].includes(stats.phase);
+  start.disabled = start.hidden;
+  start.textContent =
+    stats.phase === 'finished' ? 'Main lagi' : 'Mulai permainan';
   $('guide').textContent = calibrated ? 'Bidikan siap' : 'Siapkan bidikan';
   $('sensor').hidden = sensorOn && !!lastSample;
   $('recenter').hidden = !sensorOn || calibrated;
@@ -77,13 +84,23 @@ export function refreshController({
   $<HTMLButtonElement>('recenter').disabled =
     !joined || !(mode === 'touch' || sensorOn);
   $('mobileAmmo').textContent = stats.ammo + ' / ' + CAPACITY;
+  if (joined && stats.phase === 'countdown') {
+    $('roundStatus').textContent = 'Bersiap… lihat hitung mundur di TV.';
+    return;
+  }
+  if (joined && stats.phase === 'mouse') {
+    $('roundStatus').textContent = 'Ronde dengan mouse sedang berlangsung.';
+    return;
+  }
   $('roundStatus').textContent =
     !joined || play
       ? ''
       : stats.phase === 'finished'
         ? 'Ronde selesai. Lihat hasil di TV.'
         : calibrated
-          ? 'Mulai permainan di layar TV.'
+          ? stats.phase === 'lobby'
+            ? 'Anda juga bisa mulai dari layar TV.'
+            : ''
           : '';
 }
 export function updatePad(state: RemoteState) {
