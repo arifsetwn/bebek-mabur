@@ -277,7 +277,17 @@ try {
   await phone.waitForFunction(
     () => document.querySelector('#mobileAmmo').textContent === '5 / 6',
   );
-  await host.waitForTimeout(270);
+  for (let i = 0; i < 5; i++) {
+    await phone.waitForTimeout(220);
+    await phone.locator('#fire').tap();
+  }
+  await host.locator('#reloadPrompt').waitFor();
+  assert.match(
+    await host.locator('#reloadAction').innerText(),
+    /Isi ulang.*HP/,
+  );
+  await host.screenshot({ path: 'test-results/reload-phone.png' });
+  await host.waitForTimeout(450);
   await measureEffect('#reload', 0.04);
   await phone.waitForFunction(
     () => document.querySelector('#mobileAmmo').textContent === '6 / 6',
@@ -367,7 +377,7 @@ try {
   await host.screenshot({ path: 'test-results/game.png' });
   await host.locator('#end').click();
   await host.locator('#result').waitFor({ state: 'visible' });
-  assert.equal(await host.locator('#finalShots').textContent(), '1');
+  assert.equal(await host.locator('#finalShots').textContent(), '6');
   await phone.getByRole('button', { name: 'Main lagi' }).waitFor();
   await host.locator('#back').click();
   await phone.getByRole('button', { name: 'Mulai permainan' }).waitFor();
@@ -404,12 +414,28 @@ try {
   await host.waitForFunction(
     () => document.querySelector('#ammoText').textContent === '5/6',
   );
+  await host.waitForTimeout(300);
+  const sight = await host.locator('#cross').boundingBox();
+  assert.ok(
+    Math.abs(sight.width - 80) < 1 && Math.abs(sight.height - 80) < 1,
+    JSON.stringify(sight),
+  );
+  for (let i = 0; i < 5; i++) {
+    await host.waitForTimeout(200);
+    await host.mouse.click(620, 360);
+  }
+  const prompt = host.locator('#reloadPrompt');
+  await prompt.waitFor();
+  await host.waitForTimeout(950);
+  assert.match(await prompt.innerText(), /Tekan R untuk isi ulang/);
+  await host.screenshot({ path: 'test-results/reload.png' });
   await host.keyboard.press('r');
+  await prompt.waitFor({ state: 'hidden' });
   await host.waitForFunction(
     () => document.querySelector('#ammoText').textContent === '6/6',
   );
   await host.locator('#end').click();
-  assert.equal(await host.locator('#finalShots').textContent(), '1');
+  assert.equal(await host.locator('#finalShots').textContent(), '6');
   assert.deepEqual(errors, []);
   console.log(
     'PASS: HTTPS lobby, QR recovery, pairing, sensor timeout, recenter, crosshair, fire/reload audio, touchpad, reconnect, result, mouse mode.',

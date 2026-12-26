@@ -213,52 +213,72 @@ h1 em {
   display: flex;
   justify-content: space-between;
 }
-.ammo-card small {
-  font-size: 11px;
-  color: var(--muted);
+#reloadStatus {
+  font-size: clamp(16px, 1.45vw, 24px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #fff2ce;
+}
+#reloadPrompt {
+  position: fixed;
+  bottom: max(19vh, 124px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  padding: 13px 26px;
+  border-radius: 20px;
+  border: 3px solid var(--gold);
+  background: #103632;
+  box-shadow:
+    0 4px 0 #50290b,
+    0 9px 24px #00191766;
+  text-align: center;
+  line-height: 1.25;
+}
+#ammoWarning {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffd16a;
+  font-size: clamp(15px, 1.5vw, 26px);
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+#reloadAction {
+  font-size: clamp(21px, 2.7vw, 46px);
+  color: #fff;
+  font-weight: 850;
+}
+#reloadPrompt.loading {
+  border-color: #9ff4c7;
+}
+@media (max-width: 740px), (max-height: 520px) {
+  #reloadPrompt {
+    padding: 8px 14px;
+    bottom: max(18vh, 95px);
+  }
+  #reloadStatus {
+    font-size: 14px;
+  }
 }
 .cross {
   display: none;
   position: fixed;
-  z-index: 2;
-  width: 46px;
-  height: 46px;
+  z-index: 3;
+  width: clamp(62px, 6.25vw, 104px);
+  height: auto;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  filter: drop-shadow(0 1px 2px #111);
-  color: #fff;
+  color: white;
 }
 .cross.active {
   display: block;
 }
-.cross i {
-  position: absolute;
-  inset: 9px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-}
-.cross:before,
-.cross:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(currentColor, currentColor) left center/13px 2px no-repeat,
-    linear-gradient(currentColor, currentColor) right center/13px 2px no-repeat,
-    linear-gradient(currentColor, currentColor) center top/2px 13px no-repeat,
-    linear-gradient(currentColor, currentColor) center bottom/2px 13px no-repeat;
-}
-.cross b {
-  position: absolute;
-  inset: 21px;
-  background: currentColor;
-  border-radius: 50%;
-}
 .cross.hit {
-  color: #eec16c;
-  transform: translate(-50%, -50%) scale(1.2);
+  color: #ffdf43;
+  transform: translate(-50%, -50%) scale(1.12);
 }
 #flash {
   position: fixed;

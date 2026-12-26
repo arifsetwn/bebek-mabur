@@ -138,7 +138,6 @@ export async function host(socket: Socket) {
     draw();
     sendState();
     audio.reload();
-    toast('ISI ULANG');
   }
   function fire(p: Point) {
     const now = performance.now();
@@ -151,7 +150,6 @@ export async function host(socket: Socket) {
       return;
     if (!stats.ammo) {
       audio.empty();
-      toast('AMUNISI HABIS');
       return;
     }
     lastFire = now;

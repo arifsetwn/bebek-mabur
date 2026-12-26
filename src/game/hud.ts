@@ -21,11 +21,24 @@ export function drawHud(
   $('ammoText').textContent = stats.ammo + '/' + CAPACITY;
   drawAmmo('ammo', stats.ammo);
   $('accuracy').textContent = accuracy(stats.shots, stats.hits) + '%';
+  const prompt = $('reloadPrompt');
+  prompt.hidden = stats.ammo > 0 && !stats.reloading;
+  if (!prompt.hidden) {
+    prompt.classList.toggle('loading', stats.reloading);
+    $('ammoWarning').hidden = stats.reloading;
+    const action = stats.reloading
+      ? 'Mengisi peluru…'
+      : mode === 'mouse'
+        ? 'Tekan R untuk isi ulang'
+        : 'Ketuk “Isi ulang” di HP';
+    if ($('reloadAction').textContent !== action)
+      $('reloadAction').textContent = action;
+  }
   $('reloadStatus').textContent = stats.reloading
     ? 'Mengisi amunisi…'
     : mode === 'mouse'
-      ? 'R untuk isi ulang'
-      : 'Isi ulang di HP';
+      ? 'Isi ulang · R'
+      : 'Isi ulang · HP';
 }
 export function setAim(p: Point) {
   $('cross').style.left = p.x * 100 + '%';
