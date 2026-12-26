@@ -1,0 +1,311 @@
+/* Sawah Merapi */
+:root {
+  --kawung: url('../art/kawung.svg');
+  --gold: #ffc65c;
+  --jade: #004844;
+  --display: Georgia, 'Times New Roman', serif;
+}
+#world {
+  background: #28b3ee url('../art/field.webp') center bottom/cover no-repeat;
+}
+.topbar {
+  background: none;
+  justify-content: flex-end;
+}
+.topbar .brand {
+  display: none;
+}
+.lobby {
+  background: none;
+  padding: 76px 7vw 48px;
+  gap: 3vw;
+}
+.lobby .intro {
+  max-width: 760px;
+  flex: 1;
+  min-width: 0;
+  transform: translateY(-5vh);
+}
+.lobby h1 {
+  margin: 0;
+}
+.intro img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 7px 4px #00312f40);
+}
+.panel,
+.hud-card,
+.connection,
+#sound summary,
+.game-footer .secondary,
+.icon-button {
+  background-color: var(--jade);
+  background-image: var(--kawung);
+  background-size: 50px 50px;
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 3px 0 #844321,
+    0 0 0 1px #713717,
+    0 9px 18px #122b3844,
+    inset 0 0 0 2px #062d28;
+  color: #fff2cd;
+}
+.panel {
+  border-radius: 32px;
+  padding: 24px;
+}
+.pair {
+  width: min(360px, 42vw);
+  text-align: center;
+  flex-shrink: 0;
+}
+.panel h2,
+.primary,
+.secondary,
+.hud-card strong,
+#fire,
+#reload,
+.big-score {
+  font-family: var(--display);
+  font-weight: 900;
+}
+.panel h2 {
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  color: #fff2cc;
+  text-shadow: 0 2px 2px #05241c;
+}
+.qr-area {
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 0;
+}
+#qr,
+.qr-placeholder {
+  width: clamp(136px, 26vh, 225px);
+  height: clamp(136px, 26vh, 225px);
+  border: 4px solid #fff2ce;
+  box-shadow: 0 4px 12px #001c20a6;
+}
+.room-info {
+  align-items: center;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  column-gap: 10px;
+}
+.room-info strong {
+  font-size: 21px;
+}
+#roomStatus {
+  grid-column: 1/-1;
+}
+.pair .primary {
+  margin-top: 6px;
+}
+#start:disabled {
+  display: none;
+}
+.pair .secondary.wide,
+.primary,
+#reload {
+  background: linear-gradient(#fff6d3, #ffda91);
+  border: 2px solid #ffc558;
+  border-radius: 28px;
+  color: #073d37;
+  box-shadow:
+    inset 0 0 0 2px #ad6020,
+    0 3px 0 #74421e;
+  font-size: 19px;
+  min-height: 50px;
+}
+#mouse,
+#sensor {
+  background: linear-gradient(#ff8324, #bd3004);
+  color: #fff4cf;
+  text-shadow: 0 2px 1px #76210b;
+}
+#mouse:hover,
+#sensor:hover {
+  filter: brightness(1.1);
+}
+#networkHint {
+  margin-bottom: 0;
+}
+.hud-card {
+  border-radius: 25px;
+  text-align: center;
+  padding: 9px 18px;
+  gap: 1px;
+}
+.hud-card strong {
+  font-size: 26px;
+}
+.hud-card > span {
+  color: #ffe4a9;
+}
+.ammo i,
+#bullets i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #bf8435;
+}
+.ammo i.loaded,
+#bullets i.loaded {
+  background: radial-gradient(
+    circle at 35% 25%,
+    #fff7b4,
+    #ffc323 38%,
+    #da7900 88%
+  );
+  box-shadow:
+    0 2px 1px #623318,
+    inset 0 0 0 1px #ffeba0;
+}
+.controller-app {
+  background-color: var(--jade);
+  background-image: var(--kawung);
+  background-size: 68px 68px;
+  isolation: isolate;
+}
+.controller-app:before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 26dvh;
+  z-index: -1;
+  background: url('../art/field.webp') bottom center/cover;
+  mask-image: linear-gradient(transparent, #000 45%, #000 62%, transparent 97%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.controller-head .brand {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+}
+#fire {
+  position: relative;
+  width: min(86cqw, 74cqh, 330px);
+  margin-top: min(14cqw, 15cqh, 52px);
+  background: radial-gradient(
+    ellipse at 35% 12%,
+    #ff8416,
+    #eb3902 45%,
+    #aa1c02
+  );
+  font-size: clamp(24px, 11cqw, 46px);
+  border: 5px solid #ffd678;
+  box-shadow:
+    inset 0 0 0 4px #b53802,
+    inset 0 0 0 6px #ff9a19,
+    0 5px 0 3px #a5580a,
+    0 10px 20px #001b21aa;
+  color: #ffefbe;
+  text-shadow: 0 3px 1px #772406;
+}
+#fire:before {
+  content: '';
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1.84;
+  left: 21%;
+  bottom: 91%;
+  background: url('../art/peek.webp') center/contain no-repeat;
+  pointer-events: none;
+}
+#fire:disabled {
+  opacity: 0.82;
+  filter: saturate(0.35);
+}
+.tools {
+  background: #003c39eb;
+  border-radius: 28px;
+  padding-inline: 7px;
+}
+.tools button {
+  color: #fff3d2;
+  font-weight: 650;
+}
+#reload:disabled {
+  opacity: 0.85;
+  filter: saturate(0.45);
+}
+@media (max-width: 740px) {
+  .lobby {
+    padding: 68px 15px 32px;
+  }
+  .lobby .intro {
+    flex: none;
+    transform: none;
+    max-width: 300px;
+    margin: auto;
+  }
+  .pair {
+    width: min(360px, 100%);
+  }
+  .hud-card {
+    padding: 6px 9px;
+  }
+  .hud-card strong {
+    font-size: 19px;
+  }
+  .ammo i {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (max-height: 600px) and (min-width: 741px) {
+  .lobby .intro {
+    transform: none;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #fire {
+    font-size: clamp(16px, 9cqh, 34px);
+  }
+}
+
+#guideBook {
+  pointer-events: auto;
+  position: relative;
+}
+#guideBook summary {
+  list-style: none;
+  cursor: pointer;
+}
+#guideBook .panel {
+  position: absolute;
+  left: 0;
+  top: 48px;
+  width: 230px;
+  padding: 15px;
+}
+#guideBook .panel div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#guideBook b {
+  margin-left: auto;
+  color: var(--gold);
+}
+#guideBook i {
+  width: 48px;
+  height: 48px;
+  background: url('../art/ducks.webp') 0 0/400% 400%;
+}
+.running #guideBook {
+  display: none;
+}
+@media (max-width: 740px) {
+  #guideBook .panel {
+    position: fixed;
+    left: auto;
+    right: 12px;
+    top: 62px;
+  }
+}

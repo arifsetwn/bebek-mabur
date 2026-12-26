@@ -1,0 +1,185 @@
+@media (max-width: 740px) {
+  .topbar {
+    padding: 12px 14px;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  .brand small {
+    font-size: 8px;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 29px;
+  }
+  .connection {
+    font-size: 10px;
+    padding: 7px;
+  }
+  .overlay {
+    padding: 76px 16px 20px;
+    align-items: flex-start;
+  }
+  .lobby {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+  .intro {
+    width: 100%;
+  }
+  .intro h1 {
+    font-size: 49px;
+    line-height: 1;
+    margin: 8px 0;
+  }
+  .intro h1 br {
+    display: none;
+  }
+  .intro h1 br:after {
+    content: ' ';
+  }
+  .intro p {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  .legend {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 10px;
+  }
+  .legend span {
+    padding: 5px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .legend b {
+    margin-left: 0;
+  }
+  .pair {
+    align-self: center;
+    padding: 17px;
+  }
+  .hud {
+    top: 64px;
+    left: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+  .hud-card {
+    min-width: 0;
+    padding: 7px 10px;
+  }
+  .hud-card strong {
+    font-size: 22px;
+  }
+  .hud-card.time {
+    width: 115px;
+  }
+  .game-footer {
+    bottom: 10px;
+    left: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+  .ammo-card {
+    min-width: 128px;
+  }
+  .ammo i {
+    width: 10px;
+    height: 20px;
+  }
+  .game-footer .secondary {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .controller-head {
+    margin-bottom: 10px;
+  }
+  .result {
+    align-self: center;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .controller-app {
+    padding: 8px 12px;
+  }
+  .controller-head {
+    margin-bottom: 7px;
+  }
+  .hint {
+    margin-top: 5px;
+  }
+  .primary,
+  .secondary {
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .touchpad {
+    height: 60px;
+  }
+  .controller-head .brand-icon {
+    display: none;
+  }
+  .controller-head .brand small {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .intro h1 br {
+    display: inline;
+  }
+  .intro h1 br:after {
+    content: none;
+  }
+}
+.cross {
+  z-index: 3;
+}
+
+@media (max-width: 740px) {
+  .intro h1 {
+    font-size: 50px;
+  }
+  .intro h1 br {
+    display: none;
+  }
+  .intro h1 em:before {
+    content: ' ';
+  }
+  .topbar .connection,
+  .running #full,
+  .game-footer > .hud-card:nth-child(2) {
+    display: none;
+  }
+  .running .topbar {
+    right: 110px;
+    bottom: 8px;
+  }
+  .top-actions {
+    gap: 5px;
+  }
+  .brand {
+    font-size: 14px;
+    gap: 4px;
+  }
+  #sound .panel {
+    position: fixed;
+    top: 64px;
+    right: 10px;
+  }
+}
+@media (max-height: 600px) {
+  .lobby {
+    align-items: flex-start;
+  }
+  .pair {
+    margin: 0 auto;
+  }
+  .intro h1 {
+    font-size: 54px;
+  }
+}

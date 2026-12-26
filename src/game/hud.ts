@@ -1,0 +1,43 @@
+import { drawAmmo, $ } from '../ui';
+import {
+  accuracy,
+  CAPACITY,
+  formatTime,
+  ROUND_SECONDS,
+  type Stats,
+  type Point,
+} from '../shared';
+let toastTimeout = 0;
+export function drawHud(
+  stats: Stats,
+  roundWave: number,
+  mode: 'mouse' | 'phone',
+) {
+  $('score').textContent = stats.score.toLocaleString('id-ID');
+  $('timer').textContent = formatTime(stats.remaining);
+  $('timeFill').style.width = (stats.remaining / ROUND_SECONDS) * 100 + '%';
+  $('wave').innerHTML =
+    String(roundWave).padStart(2, '0') + ' <small>/ 05</small>';
+  $('ammoText').textContent = stats.ammo + '/' + CAPACITY;
+  drawAmmo('ammo', stats.ammo);
+  $('accuracy').textContent = accuracy(stats.shots, stats.hits) + '%';
+  $('reloadStatus').textContent = stats.reloading
+    ? 'Mengisi amunisi…'
+    : mode === 'mouse'
+      ? 'R untuk isi ulang'
+      : 'Isi ulang di HP';
+}
+export function setAim(p: Point) {
+  $('cross').style.left = p.x * 100 + '%';
+  $('cross').style.top = p.y * 100 + '%';
+}
+export function toast(message: string) {
+  $('toast').classList.toggle('count', message.length === 1);
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(
+    () => $('toast').classList.remove('show'),
+    700,
+  );
+}

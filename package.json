@@ -1,6 +1,6 @@
 {
   "name": "bebek-mabur",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@fontsource-variable/epilogue": "^6.0.0",
     "express": "^5.1.0",
     "qrcode": "^1.5.4",
     "socket.io": "^4.8.1",

@@ -1,0 +1,48 @@
+:root {
+  font-family: 'Epilogue Variable', system-ui, sans-serif;
+  color: #e8dcc7;
+  --accent: #f3be61;
+  --panel: #20392ef5;
+  --muted: #c4d0ba;
+}
+.brand-icon {
+  border: 0;
+  transform: none;
+}
+.panel,
+.hud-card,
+.secondary,
+.primary {
+  border-radius: 18px;
+}
+.panel {
+  background: linear-gradient(145deg, #294736fa, #162e25fa);
+  border: 1px solid #8b9d8366;
+}
+details summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+#sound label,
+#config details label {
+  display: block;
+  margin: 12px 0;
+  font-size: 14px;
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  display: block;
+  margin: 12px 0;
+}
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+.brand-icon svg {
+  width: 100%;
+}

@@ -1,15 +1,18 @@
-# Bebek Mabur! v0.1
+# Bebek Mabur! v0.3
 
 [Panduan deploy ke Dokploy](DOKPLOY.md)
-Prototipe web arcade berburu bebek terbang, dengan lingkungan danau 3D low poly orisinal. Laptop/TV menampilkan game; smartphone menjadi motion controller menggunakan orientasi perangkat (sensor fusion bawaan browser/OS) dan akselerometer untuk gesture reload opsional. Tidak menggunakan aset dari game komersial.
+Prototipe web arcade berburu bebek terbang, dengan arena Sawah Merapi bergaya anime. Laptop/TV menampilkan game; smartphone menjadi motion controller menggunakan orientasi perangkat (sensor fusion bawaan browser/OS) dan akselerometer untuk gesture reload opsional. Tidak menggunakan aset dari game komersial.
 
 ## Fitur
-- Danau 3D, pepohonan, awan, pegunungan, bebek dengan animasi sayap dan animasi jatuh non-grafis.
+- Pilih **Pengaturan** pada HP untuk mengatur sensitivitas, tangan kiri dan isi ulang dengan gerakan. Saat bermain, pengaturan menyembunyikan tombol tembak. Waktu ronde tetap berjalan.
+- Hitung mundur tiga detik mendahului ronde. Di laptop, klik **Audio** untuk memulai musik sebelum bermain atau mengatur volume musik, suasana dan efek. Pilihan volume serta mode senyap tersimpan di browser.
+- Suara dibuat langsung oleh Web Audio API pada layar utama. HP menggunakan getaran jika didukung.
+- Latar ilustrasi 2D dan karakter dengan empat pose terbang per jenis. Three.js mengatur kedalaman dan lintasan. Tembakan pada bagian transparan gambar tidak dihitung.
 - Empat tipe bebek: biasa (100), cepat (250), liar (500), emas (1.000).
 - Tiga pola terbang (mendatar, sinusoidal, variasi zig-zag halus); lima gelombang setiap 24 detik; jenis, kecepatan, frekuensi spawn bervariasi.
 - Ronde 120 detik, enam peluru virtual, reload 850 ms, hit detection menggunakan Three.js Raycaster, skor dan akurasi.
 - Pairing QR/kode enam digit, satu smartphone per room, status koneksi dan kesiapan.
-- Controller: FIRE, RELOAD, RECENTER, sensitivitas 0,5–2×, smoothing berbasis waktu, kompensasi rotasi layar, touchpad cadangan.
+- Controller: TEMBAK, Isi ulang, Kalibrasi bidikan, sensitivitas 0,5–2×, smoothing berbasis waktu, kompensasi rotasi layar, touchpad cadangan.
 - Mode mouse (klik = tembak, R = reload) tanpa smartphone.
 - Layout responsif, fullscreen game, feedback visual dan getaran HP jika tersedia.
 
@@ -63,7 +66,7 @@ npm start
 
 Server mendengarkan semua antarmuka pada port 8443. Izinkan port tersebut hanya pada jaringan privat jika firewall memblokir. Buka **https://192.168.1.50:8443** (ganti IP) pada laptop dan cek alamat yang sama pada browser HP. Keduanya seharusnya tidak menampilkan peringatan sertifikat.
 
-6. Di lobby, alamat controller akan mengikuti host yang dibuka (atau mencoba IP LAN jika host dibuka di localhost). Jika salah, isi **Alamat game untuk HP** dengan URL HTTPS yang bisa diakses HP, kemudian tekan QR. Jangan gunakan localhost pada URL HP: itu menunjuk ke HP sendiri.
+6. Di lobby, alamat controller akan mengikuti host yang dibuka (atau mencoba IP LAN jika host dibuka di localhost). Jika salah, buka **Hubungkan secara manual**, lalu isi **Alamat game untuk HP** dengan URL HTTPS yang bisa diakses HP, kemudian tekan QR. Jangan gunakan localhost pada URL HP: itu menunjuk ke HP sendiri.
 
 ### Opsi konfigurasi
 Variabel lingkungan: PORT (default 8443), TLS_KEY (default certs/key.pem), TLS_CERT (default certs/cert.pem), PUBLIC_ORIGIN (mis. https://game.example.org jika reverse proxy sudah diatur). Untuk reverse proxy dengan terminasi TLS yang dipercaya publik, jalankan backend `npm start -- --http` di jaringan privat; proxy harus meneruskan /controller, /api/network, /socket.io dan WebSocket upgrade. Batasi akses backend HTTP langsung. Game ini tidak menyertakan konfigurasi hosting publik.
@@ -71,12 +74,12 @@ Variabel lingkungan: PORT (default 8443), TLS_KEY (default certs/key.pem), TLS_C
 ## 3. Cara bermain dengan HP
 1. Buka game pada laptop dan hubungkan monitor/TV (fullscreen opsional).
 2. Scan QR lobby dengan kamera HP atau buka URL controller serta masukkan kode enam digit.
-3. Tekan **Aktifkan sensor**, izinkan akses jika diminta. Tekan **RECENTER** setelah ada keterangan sensor aktif. Pegang HP dalam posisi nyaman dengan sisi belakang menghadap TV dan arahkan ke tengah layar. Boleh portrait atau landscape; jika rotasi layar berubah, recenter lagi.
-4. Pastikan layar host menampilkan *Controller siap*, kemudian tekan **Mulai dengan HP**.
-5. Gerakkan HP mengikuti bebek; tekan FIRE. Tembakan memakai koordinat bidikan saat tombol ditekan. Isi amunisi dengan RELOAD; opsional centang “Goyang untuk reload” (akselerasi linear dengan threshold 17 m/s², cooldown 1,2 s), jika browser menyediakan data. Jangan mengayunkan HP kuat; tombol reload lebih andal.
-6. Atur sensitivitas jika jangkauan terlalu sempit atau lebar. RECENTER saat bidikan bergeser.
+3. Tekan **Aktifkan sensor**, izinkan akses jika diminta. Tekan **Kalibrasi bidikan** setelah ada keterangan sensor aktif. Pegang HP dalam posisi nyaman dengan sisi belakang menghadap TV dan arahkan ke tengah layar. Boleh portrait atau landscape; jika rotasi layar berubah, recenter lagi.
+4. Pastikan layar host menampilkan *HP siap*, kemudian tekan **Mulai dengan HP**.
+5. Gerakkan HP mengikuti bebek; tekan TEMBAK. Tembakan memakai koordinat bidikan saat tombol ditekan. Isi amunisi dengan Isi ulang; opsional centang “Goyang untuk isi ulang” (akselerasi linear dengan threshold 17 m/s², cooldown 1,2 s), jika browser menyediakan data. Jangan mengayunkan HP kuat; tombol reload lebih andal.
+6. Atur sensitivitas jika jangkauan terlalu sempit atau lebar. Saat bidikan bergeser, tahan **Tahan untuk bidik ulang** selama 650 milidetik.
 7. Setelah waktu habis atau host mengakhiri ronde, tampil skor, jumlah tembakan, hit dan akurasi. Main lagi atau kembali ke lobby.
-8. Bila sensor tidak tersedia, pilih touchpad pada HP: ketuk/geser posisi relatif layar dan gunakan tombol FIRE.
+8. Bila sensor tidak tersedia, pilih touchpad pada HP: ketuk/geser posisi relatif layar dan gunakan tombol TEMBAK.
 
 ## 4. Arsitektur / source code
 ```text
@@ -87,11 +90,16 @@ bebek-mabur/
   tsconfig.json
   vite.config.ts
   server/index.ts          # HTTP(S), Express, Socket.IO, room lifecycle
-  src/main.ts              # host HUD, game loop, HP pairing, sensor events
-  src/scene.ts             # procedural Three.js geometry, ducks, raycast
+  src/main.ts              # pemilihan layar dan koneksi Socket.IO
+  src/ui.ts                # elemen bersama
+  src/game/                # host, HUD, hasil dan QR
+  src/controller/          # koneksi HP, status, kalibrasi dan tombol
+  src/audio/               # Web Audio, musik dan efek
+  src/scene.ts             # Three.js, animasi bebek dan raycast
+  src/art/                 # aset WebP dan motif kawung
   src/motion.ts            # quaternion calibration, mapping, smoothing, shake
   src/shared.ts            # types, score utils, constants, validators
-  src/style.css            # visual UI + responsive controller
+  src/styles/              # gaya dasar, game, remote dan tema
   tests/motion.test.ts     # unit tests
   tests/network.test.ts    # real HTTPS + socket integration test
   tests/e2e.mjs            # Playwright UI workflow + synthetic sensor simulation
@@ -112,6 +120,8 @@ npm run test:e2e
 ```
 Tes otomatis membutuhkan OpenSSL. Untuk Playwright di Linux, instal dependensi sistem browser bila diminta (lihat pesan Playwright). Opsional set CHROMIUM_PATH ke executable Chromium/Chrome yang valid. Tes membuat sertifikat sementara (hanya tes menggunakan pelonggaran TLS), tidak memodifikasi CA pengguna. E2E menguji browser desktop dan viewport HP dengan event orientasi sintetis, bukan sensor fisik; screenshot masuk test-results.
 
+Tes browser juga memeriksa pemulihan QR, koneksi ulang WebSocket, data sensor yang terhenti, penyimpanan sesi yang diblokir, serta sinyal musik dan efek suara.
+
 ### Checklist uji perangkat nyata
 | Uji | Langkah | Hasil yang diharapkan |
 |---|---|---|
@@ -121,7 +131,7 @@ Tes otomatis membutuhkan OpenSSL. Untuk Playwright di Linux, instal dependensi s
 | Recenter | Bidik tengah lalu tekan | Crosshair kembali ke pusat |
 | Arah | Putar HP kiri, kanan, atas, bawah | Crosshair mengikuti arah dengan benar |
 | Roll | Putar perangkat antara portrait/landscape | Controller meminta recenter ulang |
-| Tembak | Bidik bebek lalu FIRE | Raycast hit menambah skor; ammo turun satu |
+| Tembak | Bidik bebek lalu TEMBAK | Raycast hit menambah skor; ammo turun satu |
 | Miss | Tembak ruang kosong | Ammo turun, skor tidak berubah |
 | Reload | Tekan reload saat ammo < 6 | Ammo kembali ke 6 setelah 850 ms |
 | Shake | Aktifkan opsional, gerakkan HP secara wajar | Jika acceleration tersedia dan melewati threshold, reload |
@@ -140,4 +150,4 @@ Tes otomatis membutuhkan OpenSSL. Untuk Playwright di Linux, instal dependensi s
 - Sertifikat lama setelah IP berubah: buat sertifikat baru dengan SAN IP aktual, restart server.
 
 ## Batasan versi 0.1
-Ini prototipe, bukan produk arcade produksi. Bidikan berdasarkan orientasi relatif, bukan pengukuran titik fisik pada TV: perpindahan HP dan drift yaw dapat menyebabkan kesalahan. Sensor browser tidak dapat mengoreksi yaw dengan accelerometer saja. Belum ada multiplayer simultan, audio/musik, persistent leaderboard, autentikasi pengguna, atau anti-cheat server-authoritative. Dirancang untuk LAN privat; jangan mempublikasikan tanpa hardening. Akurasi, latensi, FPS, dan kompatibilitas perangkat fisik perlu diuji di lokasi.
+Ini prototipe, bukan produk arcade produksi. Bidikan berdasarkan orientasi relatif, bukan pengukuran titik fisik pada TV: perpindahan HP dan drift yaw dapat menyebabkan kesalahan. Sensor browser tidak dapat mengoreksi yaw dengan accelerometer saja. Belum ada multiplayer simultan, persistent leaderboard, autentikasi pengguna, atau anti-cheat server-authoritative. Dirancang untuk LAN privat; jangan mempublikasikan tanpa hardening. Akurasi, latensi, FPS, dan kompatibilitas perangkat fisik perlu diuji di lokasi.
