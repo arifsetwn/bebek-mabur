@@ -73,7 +73,10 @@ try {
     console.error('Host page error:', e.message);
   });
   host.on('console', (m) => {
-    if (m.type() === 'error') console.error('Host console:', m.text());
+    if (m.type() === 'error') {
+      console.error('Host console:', m.text());
+      if (m.text().includes('Shader Error')) errors.push(m.text());
+    }
   });
   await host.addInitScript(() => {
     const connect = AudioNode.prototype.connect;
@@ -109,6 +112,15 @@ try {
     /^data:image\/png/,
   );
   mkdirSync('test-results', { recursive: true });
+  const landscape = host.locator('#world canvas.landscape');
+  await landscape.waitFor();
+  const morning = await landscape.screenshot();
+  await host.waitForTimeout(550);
+  assert.notDeepEqual(
+    await landscape.screenshot(),
+    morning,
+    'Latar lobi harus bergerak',
+  );
   await host.screenshot({ path: 'test-results/lobby.png' });
   await host.locator('.manual summary').click();
   const previousOrigin = await host.locator('#origin').inputValue();

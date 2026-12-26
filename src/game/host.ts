@@ -1,3 +1,4 @@
+import { weather } from '../environment/weather';
 import type { Socket } from 'socket.io-client';
 import { createPairing } from './pairing';
 import { soundtrack } from '../audio/audioManager';
@@ -36,7 +37,11 @@ export async function host(socket: Socket) {
     console.error(e);
     return;
   }
+  const environment = weather($('world'));
   lake.onSpawn = audio.duck;
+  lake.onSpark = environment.spark;
+  let day = 0,
+    streak = 0;
   let counting = false;
   let stats = initialStats(),
     ready = false,
@@ -99,6 +104,7 @@ export async function host(socket: Socket) {
       endAt = performance.now() + ROUND_SECONDS * 1000;
       reloadAt = 0;
       lastFire = 0;
+      streak = 0;
       roundWave = 1;
       renderedSecond = -1;
       lake.clear();
@@ -155,13 +161,20 @@ export async function host(socket: Socket) {
     audio.shot();
     if (!stats.ammo) setTimeout(audio.empty, 160);
     const points = lake.shoot(p);
+    environment.impact(p, points);
+    streak = points ? streak + 1 : 0;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      $('cross').animate([{ scale: '1.32' }, { scale: '1' }], {
+        duration: 140,
+      });
     if (points) {
       stats.hits++;
       stats.score += points;
       audio.hit(points);
       const pop = document.createElement('b');
       pop.className = 'points';
-      pop.textContent = '+' + points;
+      pop.textContent =
+        '+' + points + (streak > 1 ? ' · ' + streak + ' beruntun' : '');
       pop.style.left = p.x * 100 + '%';
       pop.style.top = p.y * 100 + '%';
       app.append(pop);
@@ -199,6 +212,11 @@ export async function host(socket: Socket) {
         }
       }
     }
+    if (stats.phase === 'playing')
+      day = clamp(1 - (endAt - now) / (ROUND_SECONDS * 1000));
+    else if (stats.phase === 'lobby' || counting)
+      day = Math.max(0, day - dt * 0.55);
+    environment.draw(now, day);
     lake.update(dt, stats.phase === 'playing', roundWave);
     requestAnimationFrame(loop);
   }

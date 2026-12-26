@@ -2,6 +2,8 @@
 
 **[Mainkan Bebek Mabur!](https://bebek.setiawan.web.id/)**
 
+Seiring pergantian gelombang, langit Sawah Merapi berubah dari pagi berkabut hingga senja. Perhatikan asap di puncak gunung, riak air, dan kilau yang mengikuti bebek emas.
+
 Bidik bebek yang terbang di atas Sawah Merapi dengan HP atau mouse. Kamu punya **dua menit** untuk mengumpulkan poin sebanyak mungkin dalam lima gelombang. Perhatikan bebek emas yang memakai mahkota padi. Sekali kena, kamu dapat 1.000 poin!
 
 ![Sekawanan bebek terbang di atas persawahan berlatar Gunung Merapi pada gelombang pertama](docs/images/sawah-merapi.png)

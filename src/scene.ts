@@ -43,6 +43,7 @@ export class MerapiScene {
   private spawnClock = 0;
   private material: T.MeshBasicMaterial;
   private pixels: ImageData;
+  onSpark?: (p: Point) => void;
   onSpawn?: (gold: boolean) => void;
   constructor(container: HTMLElement, atlas: HTMLImageElement) {
     const canvas = document.createElement('canvas');
@@ -133,6 +134,13 @@ export class MerapiScene {
         mesh.scale.multiplyScalar(Math.exp(-dt * 0.65));
       } else {
         const t = d.age;
+        if (row === 3 && Math.floor(t * 12) !== Math.floor((t - dt) * 12)) {
+          const pos = mesh.position.clone().project(this.camera);
+          this.onSpark?.({
+            x: (pos.x + 1) / 2 - dir * 0.027,
+            y: (1 - pos.y) / 2 + Math.random() * 0.028,
+          });
+        }
         mesh.position.x +=
           dir * kinds[row].speed * (1 + (wave - 1) * 0.09) * dt;
         mesh.position.y =
