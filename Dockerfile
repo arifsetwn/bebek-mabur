@@ -1,15 +1,16 @@
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --no-audit --no-fund --fetch-retries=4
 COPY . .
 RUN npm run build && npx --no-install vite build --ssr server/index.ts --outDir backend && mv backend/index.js backend/index.mjs
+RUN npm prune --omit=dev --offline --no-audit --no-fund
 
 FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000
 COPY package*.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/backend ./backend
 USER node
