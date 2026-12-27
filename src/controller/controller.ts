@@ -1,5 +1,5 @@
 import type { Socket } from 'socket.io-client';
-import { initialStats, type Stats } from '../shared';
+import { initialStats, type Stats, type Roster, type Seat } from '../shared';
 import { $ } from '../ui';
 import { initialRemote } from './state';
 import { renderController, refreshController } from './view';
@@ -67,6 +67,15 @@ export function controller(socket: Socket) {
     setStatus('Room ditutup. Muat ulang halaman dan scan QR baru.');
     refresh();
   });
+  const nickname = $<HTMLInputElement>('nickname');
+  nickname.oninput = () => socket.emit('player:name', nickname.value);
+  socket.on('room:roster', (room: Roster, seat: Seat) => {
+    state.room = room;
+    state.seat = seat;
+    if (document.activeElement !== nickname)
+      nickname.value = room.players[seat].name;
+    refresh();
+  });
   socket.on('game:state', (s: Stats) => {
     const starting = state.stats.phase !== 'playing' && s.phase === 'playing';
     if (s.phase !== 'playing' || starting) state.editing = false;
@@ -74,6 +83,14 @@ export function controller(socket: Socket) {
       navigator.vibrate?.([32, 50, 32]);
     else if (s.ammo === 0 && state.stats.ammo > 0)
       navigator.vibrate?.([55, 40, 55]);
+    if (
+      s.phase === 'finished' &&
+      state.stats.phase !== 'finished' &&
+      s.winner === state.seat
+    )
+      navigator.vibrate?.([80, 60, 80, 60, 180]);
+    if (s.phase === 'playing' && s.hits > state.stats.hits)
+      navigator.vibrate?.(75);
     state.stats = s;
     refresh();
     if (starting) window.scrollTo({ top: 0, behavior: 'instant' });

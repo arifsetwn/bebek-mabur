@@ -40,9 +40,9 @@ export function drawHud(
       ? 'Isi ulang · R'
       : 'Isi ulang · HP';
 }
-export function setAim(p: Point) {
-  $('cross').style.left = p.x * 100 + '%';
-  $('cross').style.top = p.y * 100 + '%';
+export function setAim(p: Point, index = 0) {
+  $(index ? 'cross2' : 'cross').style.left = p.x * 100 + '%';
+  $(index ? 'cross2' : 'cross').style.top = p.y * 100 + '%';
 }
 export function toast(message: string) {
   $('toast').classList.toggle('count', message.length === 1);

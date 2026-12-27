@@ -8,6 +8,16 @@ Bidik bebek yang terbang di atas Sawah Merapi dengan HP atau mouse. Kamu punya *
 
 ![Sekawanan bebek terbang di atas persawahan berlatar Gunung Merapi pada gelombang pertama](docs/images/sawah-merapi.png)
 
+## Main berdua di satu TV
+
+1. Pilih **Main berdua** di layar utama. Pindai kode QR yang sama dengan dua HP.
+2. HP pertama mendapat bidikan lingkaran biru **P1**, HP kedua mendapat bidikan berlian merah **P2**. Isi nama panggilan jika mau.
+3. Masing-masing pemain bisa memilih sensor atau touchpad. Setelah keduanya siap, mulai duel dari salah satu HP atau TV.
+
+Kalian berburu bebek yang sama. Tembakan pertama yang mengenai sasaran mendapat poin. Setiap pemain punya enam peluru dan mengisi ulang sendiri. Skor tertinggi menang. Jika skornya sama, akurasi menentukan pemenang. Jika keduanya sama, hasilnya seri.
+
+Jika salah satu HP terputus, duel dijeda. Sambungkan kembali HP yang sama untuk melanjutkan. Setelah 20 detik, pemain yang masih terhubung bisa melanjutkan latihan sendiri tanpa menambah kemenangan.
+
 ## Main dengan HP
 
 1. Buka [bebek.setiawan.web.id](https://bebek.setiawan.web.id/) di laptop atau layar TV.

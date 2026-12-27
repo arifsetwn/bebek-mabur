@@ -117,11 +117,12 @@ export class MerapiScene {
     });
     this.onSpawn?.(row === 3);
   }
-  update(dt: number, playing: boolean, wave: number) {
+  update(dt: number, playing: boolean, wave: number, duel = false) {
     if (!playing) return;
     if (playing && (this.spawnClock -= dt) <= 0) {
       this.spawn(wave);
-      this.spawnClock = 1.8 - wave * 0.22;
+      this.spawnClock =
+        (1.8 - wave * 0.22) / (duel ? [1.5, 1.6, 1.7, 1.8, 2][wave - 1] : 1);
     }
     for (let i = this.ducks.length - 1; i >= 0; i--) {
       const d = this.ducks[i],

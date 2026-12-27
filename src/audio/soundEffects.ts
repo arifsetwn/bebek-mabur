@@ -12,8 +12,8 @@ export function createEffects(tone: Tone) {
     notes.forEach((n, i) => tone(n, n, 0.42, 0.24, i * spacing));
   }
   return {
-    shot() {
-      tone(195, 38, 0.2, 0.68, 0, 'triangle');
+    shot(second = false) {
+      tone(second ? 265 : 195, 38, 0.2, 0.68, 0, 'triangle');
       tone(3600, 180, 0.24, 0.62, 0, 'noise');
     },
     hit(points: number) {

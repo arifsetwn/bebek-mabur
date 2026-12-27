@@ -1,0 +1,339 @@
+.blue,
+.dueling #cross {
+  --team: #52eaff;
+  --ink: #004c75;
+}
+.red,
+.dueling #cross2 {
+  --team: #ff8379;
+  --ink: #882326;
+}
+#modes,
+#roster,
+.standings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#modes {
+  border-radius: 28px;
+  background: #002b2a;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+#modes button {
+  background: none;
+  border: none;
+  border-radius: 24px;
+  color: #ffe9b4;
+  font-weight: 750;
+  padding: 12px 3px;
+  font-size: 14px;
+}
+#modes [aria-pressed='true'] {
+  background: linear-gradient(#fff3cd, #ffc863);
+  color: #05352e;
+  box-shadow: 0 2px #ba6823;
+}
+#roster {
+  margin-bottom: 14px;
+}
+#roster div,
+#identity,
+.standings > div {
+  border: 2px solid var(--team);
+  color: white;
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 10px 4px;
+  font-weight: 750;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#roster small {
+  display: block;
+  color: var(--team);
+  margin-top: 6px;
+}
+.versus #networkHint,
+.versus .result > .result-grid,
+.versus .result > h2,
+.versus #finalScore {
+  display: none;
+}
+.versus #qr,
+.versus #qrLoading {
+  width: clamp(125px, 23vh, 200px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.versus .pair {
+  width: min(395px, 100%);
+}
+.versus #start {
+  justify-content: center;
+}
+.versus .pair .primary {
+  margin: 0;
+}
+#identity {
+  padding: 8px 18px;
+  max-width: 95vw;
+  margin: 0 auto 8px;
+  line-height: 1.1;
+}
+#nickRow {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+#nickname {
+  width: 100%;
+  font-size: 16px;
+}
+.controller-app.blue #fire,
+.controller-app.red #fire {
+  background: radial-gradient(ellipse at 35% 10%, var(--team), var(--ink) 70%);
+  border-color: var(--team);
+  box-shadow:
+    inset 0 0 0 4px var(--ink),
+    inset 0 0 0 6px var(--team),
+    0 7px var(--ink),
+    0 15px 20px #001b2180;
+  text-shadow: 0 3px 2px var(--ink);
+  color: #fff;
+}
+.controller-app.blue #fire:before,
+.blue .mascot {
+  filter: hue-rotate(205deg);
+}
+.sightLabel {
+  display: none;
+}
+.dueling .cross {
+  overflow: visible;
+  color: var(--team);
+}
+.dueling .sightLabel {
+  display: block;
+}
+#board {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  font-variant-numeric: tabular-nums;
+}
+#board .hud-card {
+  min-width: 0;
+  position: absolute;
+  padding: 10px 20px;
+}
+.side .hud-card,
+.empty {
+  border: 3px solid var(--team);
+  background: linear-gradient(145deg, var(--ink), #04232ce8);
+  color: white;
+}
+#board .playerScore {
+  top: 2vh;
+  width: clamp(145px, 21vw, 320px);
+}
+.playerScore b {
+  font-size: clamp(13px, 1.4vw, 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#board .playerScore strong {
+  color: var(--team);
+  font-size: clamp(25px, 3vw, 54px);
+}
+.cartridges {
+  bottom: 3vh;
+}
+#board .cartridges span {
+  color: white;
+  letter-spacing: 0.03em;
+  font-size: 14px;
+}
+#board .ammo {
+  justify-content: center;
+}
+#board .loaded {
+  background: var(--team);
+}
+.side.blue > * {
+  left: 2vw;
+}
+.side.red > * {
+  right: 2vw;
+}
+#board .time {
+  top: 2vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  font-weight: 800;
+  font-size: clamp(16px, 2vw, 32px);
+  white-space: nowrap;
+}
+.empty {
+  position: absolute;
+  bottom: calc(3vh + 88px);
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: clamp(18px, 2vw, 36px);
+}
+#stopDuel {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: 3vh;
+  transform: translateX(-50%);
+  background: #032e2d;
+}
+.dueling .topbar {
+  top: calc(2vh + 65px);
+  bottom: auto;
+  right: 50%;
+  transform: translateX(50%);
+  z-index: 4;
+}
+.dueling .topbar #sound .panel {
+  top: 48px;
+  bottom: auto;
+  right: -65px;
+}
+.dueling .topbar .top-actions {
+  opacity: 0.72;
+}
+#pause {
+  z-index: 6;
+}
+#pause .result {
+  display: grid;
+  gap: 16px;
+}
+#waiting {
+  line-height: 1.6;
+}
+#podium {
+  margin: 12px 0 18px;
+}
+.versus #result .result {
+  width: min(530px, 96vw);
+  margin: auto;
+}
+.standings {
+  gap: 14px;
+  margin: 14px 0;
+}
+.standings strong {
+  display: block;
+  font: 900 32px var(--display);
+  color: var(--team);
+  margin-top: 7px;
+}
+.line {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  padding: 7px;
+  border-bottom: 1px solid #ffffff21;
+}
+.mascot {
+  background: url('../art/peek.webp') center/contain no-repeat;
+  height: 68px;
+  margin-bottom: 6px;
+}
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 8px;
+  height: 16px;
+  background: var(--team);
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  #board .hud-card {
+    padding: 8px 6px;
+    border-radius: 14px;
+  }
+  #board .playerScore {
+    width: 29vw;
+  }
+  #board .time {
+    font-size: 12px;
+  }
+  #board .ammo i {
+    height: 10px;
+    width: 10px;
+  }
+  #board .cartridges span {
+    font-size: 10px;
+  }
+  .empty {
+    max-width: 45vw;
+    padding: 7px;
+    font-size: 15px;
+    bottom: calc(3vh + 68px);
+  }
+  #stopDuel {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .controller-app.playing #identity {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 11px;
+    padding: 4px;
+    max-width: 14vw;
+  }
+}
+#app.versus #start:not(:disabled) {
+  font-size: 20px;
+}
+#app.versus #start span {
+  display: none;
+}
+#app.dueling .time {
+  color: #fff2cc;
+}
+#podium h2 {
+  overflow-wrap: anywhere;
+}
+#podium .line b:first-child {
+  color: #81edff;
+}
+#podium .line b:last-child {
+  color: #ffada8;
+}
+#app.versus #pause .result {
+  margin: auto;
+}
+#app.versus #pause h2 {
+  display: block;
+}
+#app.versus .result > .overline {
+  display: block;
+  margin-bottom: 5px;
+}
+@media (max-height: 680px) and (min-width: 741px) {
+  .versus .pair {
+    padding: 15px 22px;
+  }
+  .versus .qr-area {
+    gap: 6px;
+  }
+  .versus .manual summary {
+    padding: 9px;
+  }
+  .versus #roster,
+  .versus #modes {
+    margin-bottom: 8px;
+  }
+}

@@ -1,5 +1,8 @@
+import type { Seat, Roster } from '../shared';
 import { CENTER, initialStats, type Point, type Stats } from '../shared';
 export interface RemoteState {
+  seat: Seat;
+  room?: Roster;
   joined: boolean;
   calibrated: boolean;
   sensorOn: boolean;
@@ -11,6 +14,7 @@ export interface RemoteState {
 }
 export function initialRemote(): RemoteState {
   return {
+    seat: 0,
     joined: false,
     calibrated: false,
     sensorOn: false,

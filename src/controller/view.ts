@@ -4,11 +4,12 @@ import type { RemoteState } from './state';
 export function renderController() {
   app.classList.add('controller-app');
   app.innerHTML = `<header class="controller-head">${brand}<span id="mobileConnection" class="connection"><i></i> Offline</span></header>
-  <div class="remote">
+  <div id="identity" hidden></div><div class="remote">
  <section id="setup" class="panel">
  <div id="pairCode"><label for="joinCode">Kode ruang</label><div class="origin-row"><input id="joinCode" inputmode="numeric" maxlength="6" placeholder="6 digit"><button id="join" class="secondary">Hubungkan</button></div></div>
  <p id="mobileStatus" role="status"></p>
  <div id="config">
+ <label id="nickRow" hidden>Nama panggilan <input id="nickname" maxlength="12" placeholder="Opsional" autocomplete="off"></label>
  <h2 id="guide">Siapkan bidikan</h2>
  <p id="sensorStatus">Aktifkan sensor lalu arahkan HP ke tengah layar TV.</p>
  <button class="primary" id="remoteStart" hidden disabled>Mulai permainan</button>
@@ -30,6 +31,8 @@ export function renderController() {
  </section><p id="roundStatus" role="status"></p></div>`;
 }
 export function refreshController({
+  room,
+  seat,
   joined,
   calibrated,
   sensorOn,
@@ -38,6 +41,18 @@ export function refreshController({
   lastSample,
   stats,
 }: RemoteState) {
+  const duel = joined && !!room?.duel;
+  const other = room?.players[1 - seat];
+  const waiting = duel && !other?.ready;
+  app.classList.toggle('blue', duel && seat === 0);
+  app.classList.toggle('red', duel && seat === 1);
+  $('identity').hidden = !duel;
+  $('identity').textContent =
+    'P' +
+    (seat + 1) +
+    ' · ' +
+    (room?.players[seat].name || (seat ? 'Merah' : 'Biru'));
+  $('nickRow').hidden = !duel || !['lobby', 'finished'].includes(stats.phase);
   const play = joined && calibrated && stats.phase === 'playing' && !editing;
   app.classList.toggle('playing', play);
   app.classList.toggle('pad', mode === 'touch');
@@ -48,7 +63,10 @@ export function refreshController({
   $('resume').hidden = !editing || !calibrated || stats.phase !== 'playing';
   const start = $<HTMLButtonElement>('remoteStart');
   start.hidden =
-    !joined || !calibrated || !['lobby', 'finished'].includes(stats.phase);
+    waiting ||
+    !joined ||
+    !calibrated ||
+    !['lobby', 'finished'].includes(stats.phase);
   start.disabled = start.hidden;
   start.textContent =
     stats.phase === 'finished' ? 'Main lagi' : 'Mulai permainan';
@@ -84,11 +102,36 @@ export function refreshController({
   $<HTMLButtonElement>('recenter').disabled =
     !joined || !(mode === 'touch' || sensorOn);
   $('mobileAmmo').textContent = stats.ammo + ' / ' + CAPACITY;
+  if (duel && stats.phase === 'paused') {
+    $('roundStatus').textContent = calibrated
+      ? 'Duel dijeda. Menunggu pemain lain.'
+      : 'Duel dijeda. Kalibrasi ulang untuk melanjutkan.';
+    return;
+  }
+  if (duel && ['lobby', 'finished'].includes(stats.phase)) {
+    const opponent = other?.name || 'P' + (2 - seat);
+    const result =
+      stats.phase === 'finished'
+        ? stats.winner === null
+          ? 'Seri! '
+          : stats.winner === seat
+            ? 'Kamu menang! '
+            : 'Ronde selesai. '
+        : '';
+    $('roundStatus').textContent =
+      result +
+      (waiting ? 'Menunggu ' + opponent + ' siap.' : opponent + ' siap.');
+    return;
+  }
   if (joined && stats.phase === 'countdown') {
     $('roundStatus').textContent = 'Bersiap… lihat hitung mundur di TV.';
     return;
   }
   if (joined && stats.phase === 'mouse') {
+    if (duel) {
+      $('roundStatus').textContent = 'Pemain lain sedang latihan sendiri.';
+      return;
+    }
     $('roundStatus').textContent = 'Ronde dengan mouse sedang berlangsung.';
     return;
   }
